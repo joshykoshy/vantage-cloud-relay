@@ -1,17 +1,15 @@
 # Vantage Cloud-Relay
 
-![Vantage Headset Pipeline](https://vantage-cloud-relay.app/header.png)
+I built this prototype to simulate the **Vantage Headset**, a wearable for blind and low-vision people. A phone camera stands in for the headset: point the phone at a scene and it tells you what is there.
 
-A high-performance, event-driven assistive technology prototype. This system simulates the edge capabilities of the **Vantage Headset** by turning any web-enabled camera (like an iPhone) into a real-time accessibility agent.
-
-It streams camera frames over a persistent WebSocket connection to a custom Node.js/Next.js backend, where images are pushed into a concurrent processing queue. They are then analyzed by the **Gemini 2.0 Flash Vision Model** via OpenRouter, and the resulting scene description is narrated using **ElevenLabs Multilingual V2 TTS**, feeding ultra-low latency audio back directly to the edge device.
+It streams camera frames over a persistent WebSocket connection to a custom Node.js/Next.js backend, where images are pushed into a concurrent processing queue. They are then analyzed by the **Gemini 2.0 Flash Vision Model** via OpenRouter, and the resulting scene description is narrated using **ElevenLabs Multilingual V2 TTS**, and the audio plays back on the phone.
 
 ## Architecture Pipeline
 
 1. **Edge Device (Client)**: Captures 480x270 JPEG frames every 3 seconds to optimize bandwidth.
 2. **WebSocket Ingestion**: A custom Socket.io server intercepts requests alongside the Next.js App Router to maintain a stateful connection.
 3. **Queue Mechanism**: Frames enter an in-memory `JobQueue` to decouple ingestion from the sometimes-unpredictable latency of external AI APIs.
-4. **Vision LLM**: Frames are sent to `google/gemini-2.0-flash-001` with a rigid system prompt compelling concise, navigation-critical spatial awareness.
+4. **Vision LLM**: Frames are sent to `google/gemini-2.0-flash-001` with a system prompt that asks for short descriptions useful for finding your way.
 5. **Real-time TTS**: The generated text is immediately synthesized into an MP3 via ElevenLabs and streamed back to the client.
 6. **Web Audio API**: The edge device plays the returning audio non-blocking without requiring HTML `<audio>` elements.
 

@@ -4,7 +4,7 @@
 // app/dashboard/page.tsx — Live Session Monitor
 //
 // A desktop-optimized dashboard for monitoring the relay session
-// in real time. Use this on the interviewer's laptop while the
+// in real time. Use this on a second screen while the
 // iPhone demo is running — shows the full latency breakdown.
 // ─────────────────────────────────────────────────────────────
 
